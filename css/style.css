@@ -747,6 +747,19 @@ a:hover {
   gap: 1.5rem;
 }
 
+.open-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.open-source-card {
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
 .project-card {
   background: var(--clr-bg-card);
   border: 1px solid var(--clr-border);

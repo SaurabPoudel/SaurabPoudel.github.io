@@ -162,7 +162,70 @@ function initScrollSpy() {
    ════════════════════════════════════════════ */
 const projectsData = [
   {
+    id: 'MODULE-000',
+    classification: 'TOP SECRET',
+    name: 'cloud-native-ai-coding-harness',
+    desc: 'A cloud-native AI coding agent orchestration platform with isolated Docker sandboxes, asynchronous task execution, and a real-time monitoring dashboard.',
+    tech: ['TypeScript', 'Cloud Sandboxes', 'Agent Orchestration', 'AI'],
+    status: 'ACTIVE',
+    stars: 0,
+    link: 'https://github.com/SaurabPoudel/cloud-native-ai-coding-harness',
+    linkLabel: 'GITHUB',
+    details: {
+      overview: 'A cloud-native AI coding agent orchestration platform for running coding tasks in isolated Docker sandboxes, with asynchronous execution and live monitoring.',
+      features: [
+        'Orchestrates AI coding agents in isolated Docker sandboxes',
+        'Runs asynchronous coding and agent tasks',
+        'Provides a real-time monitoring dashboard',
+        'Supports distributed, cloud-native workloads',
+        'TypeScript-based implementation',
+      ],
+    },
+  },
+  {
     id: 'MODULE-001',
+    classification: 'CLASSIFIED',
+    name: 'live-ddos-map',
+    desc: 'Real-time global threat visualization showing DDoS activity around the world.',
+    tech: ['TypeScript', 'Real-Time Data', 'Data Visualization', 'Cybersecurity'],
+    status: 'OPERATIONAL',
+    stars: 0,
+    link: 'https://github.com/SaurabPoudel/live-ddos-map',
+    linkLabel: 'GITHUB',
+    details: {
+      overview: 'A live map that visualizes network threats around the world in real time.',
+      features: [
+        'Real-time threat activity view',
+        'Global geographic visualization',
+        'TypeScript web application',
+        'DDoS monitoring presentation',
+        'Live data-oriented interface',
+      ],
+    },
+  },
+  {
+    id: 'MODULE-002',
+    classification: 'CLASSIFIED',
+    name: 'share-sansar-news-sentiment',
+    desc: 'Scrapes top Nepali news from Share Sansar and performs daily sentiment analysis.',
+    tech: ['Python', 'Web Scraping', 'Sentiment Analysis', 'Data Pipeline'],
+    status: 'OPERATIONAL',
+    stars: 0,
+    link: 'https://github.com/SaurabPoudel/share-sansar-news-sentiment',
+    linkLabel: 'GITHUB',
+    details: {
+      overview: 'A daily Nepal news sentiment pipeline built around Share Sansar articles.',
+      features: [
+        'Scrapes top Share Sansar news',
+        'Processes Nepali news content',
+        'Runs sentiment analysis',
+        'Supports recurring daily analysis',
+        'Python data pipeline',
+      ],
+    },
+  },
+  {
+    id: 'MODULE-003',
     classification: 'TOP SECRET',
     name: 'kv-store',
     desc: 'A high-performance, production-grade distributed key-value store implemented in Go, featuring a log-structured storage engine (LSM-tree), replication, and multi-protocol support.',
@@ -183,7 +246,7 @@ const projectsData = [
     },
   },
   {
-    id: 'MODULE-002',
+    id: 'MODULE-004',
     classification: 'CLASSIFIED',
     name: 'api-gateway',
     desc: 'Production-grade distributed API gateway and HTTP reverse proxy written in Go. Handles routing, rate limiting, and load balancing for microservice architectures.',
@@ -204,7 +267,7 @@ const projectsData = [
     },
   },
   {
-    id: 'MODULE-003',
+    id: 'MODULE-005',
     classification: 'RESTRICTED',
     name: 'IronTick',
     desc: 'A production-quality Rust project implementing a multiplayer deterministic 2D strategy game with authoritative server architecture.',
@@ -225,7 +288,7 @@ const projectsData = [
     },
   },
   {
-    id: 'MODULE-004',
+    id: 'MODULE-006',
     classification: 'CONFIDENTIAL',
     name: 'khoj-nepal',
     desc: 'A search and discovery platform for Nepal, built with TypeScript. Helps users find local services, businesses, and resources.',
@@ -246,7 +309,7 @@ const projectsData = [
     },
   },
   {
-    id: 'MODULE-005',
+    id: 'MODULE-007',
     classification: 'RESTRICTED',
     name: 'nepali-date',
     desc: 'A JSR library for Nepali dates — provides accurate Bikram Sambat date conversions and utilities for the Nepali calendar system.',
@@ -267,7 +330,7 @@ const projectsData = [
     },
   },
   {
-    id: 'MODULE-006',
+    id: 'MODULE-008',
     classification: 'TOP SECRET',
     name: 'slitherio-rust',
     desc: 'A multiplayer Slither.io clone built from scratch in Rust with real-time networking, game physics, and concurrent player handling.',
@@ -309,7 +372,7 @@ function populateProjects() {
           <span class="status-dot"></span>
           ${p.status}${p.stars ? ` ★ ${p.stars}` : ''}
         </span>
-        <a href="${p.link}" target="_blank" rel="noopener" class="project-link" onclick="event.stopPropagation()">[VIEW ON GITHUB →]</a>
+        <a href="${p.link}" target="_blank" rel="noopener" class="project-link" onclick="event.stopPropagation()">[VIEW ON ${p.linkLabel || 'GITHUB'} →]</a>
       </div>
     </div>
   `).join('');
@@ -387,7 +450,7 @@ function openProjectModal(index) {
          style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.2rem;border:1px solid var(--clr-green);border-radius:4px;color:var(--clr-green);font-family:var(--font-mono);font-size:0.8rem;letter-spacing:1px;transition:all 0.3s ease;text-decoration:none;"
          onmouseover="this.style.background='rgba(0,255,65,0.12)';this.style.boxShadow='0 0 15px rgba(0,255,65,0.3)'"
          onmouseout="this.style.background='transparent';this.style.boxShadow='none'">
-        ⌥ VIEW ON GITHUB
+        ⌥ VIEW ON ${project.linkLabel || 'GITHUB'}
       </a>
     </div>
   `;
@@ -438,6 +501,7 @@ const skillsData = [
     items: [
       { name: 'Linux / Bash', level: 90 },
       { name: 'AWS Cloud', level: 75 },
+      { name: 'AWS SAA Certified', level: 100 },
       { name: 'Git / GitHub', level: 88 },
       { name: 'Docker', level: 72 },
       { name: 'Terraform', level: 65 },

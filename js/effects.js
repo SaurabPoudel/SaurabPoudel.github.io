@@ -8,7 +8,7 @@ const TypingEffect = (() => {
     'Computer Systems Engineer | Systems Builder',
     'OS Internals | Low-Latency Systems',
     'From Transistors to Cloud Architecture',
-    'GATE Aspirant | Building Systems from First Principles',
+    'Harness Engineering | Building Systems from First Principles',
     'Computer Architecture | Distributed Computing | Networking',
   ];
 
