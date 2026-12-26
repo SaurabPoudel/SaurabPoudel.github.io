@@ -1,4 +1,5 @@
 import photoUrl from "../photo.png?url";
+import resumeUrl from "../Saurab_Poudel_Resume.pdf?url";
 import { ParticleEngine } from "./particle-engine";
 import { portfolioContent, type PortfolioPage } from "./content";
 import "./style.css";
@@ -90,6 +91,13 @@ function createProjectLink(projectIndex: number, className: string): HTMLAnchorE
   return link;
 }
 
+function createResumeLink(className: string): HTMLAnchorElement {
+  const link = createElement("a", className, portfolioContent.resume.downloadLabel);
+  link.href = resumeUrl;
+  link.download = portfolioContent.resume.fileName;
+  return link;
+}
+
 function createVisualPage(page: PortfolioPage): HTMLElement {
   const section = createElement("section", `visual-page page-${page}`);
   section.id = `visual-${page}`;
@@ -147,7 +155,10 @@ function createVisualPage(page: PortfolioPage): HTMLElement {
       link.setAttribute("aria-label", contact.label);
       links.append(link);
     }
-    details.append(links);
+    const resumeSection = createElement("section", "resume-section");
+    resumeSection.append(createElement("h3", "resume-heading", portfolioContent.resume.heading));
+    resumeSection.append(createResumeLink("contact-link"));
+    details.append(links, resumeSection);
     section.append(details);
   }
   return section;
@@ -253,6 +264,10 @@ function buildPlainPortfolio(): void {
     contact.append(link, document.createTextNode(" "));
   }
   article.append(contact);
+  const resumeSection = createElement("section", "plain-section");
+  resumeSection.append(createElement("h2", "", portfolioContent.resume.heading));
+  resumeSection.append(createResumeLink("plain-contact-link"));
+  article.append(resumeSection);
   plainContent.replaceChildren(article);
 }
 
@@ -329,6 +344,16 @@ function navigateTo(page: PortfolioPage): void {
   const changed = currentPage !== page;
   currentPage = page;
   renderVisualPage();
+  if (window.matchMedia("(max-width: 700px)").matches) {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    if (page === "home") {
+      window.scrollTo({ top: 0, behavior });
+    } else {
+      visualContent.scrollIntoView({ behavior, block: "end" });
+    }
+  }
   if (changed) morphCurrentPage();
 
   startProjectCycle();

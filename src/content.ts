@@ -44,16 +44,21 @@ export const portfolioContent = {
       technologies: ["Go"],
     },
     {
-      name: "API gateway with load balancing",
-      url: "https://github.com/SaurabPoudel/api-gateway",
-      technologies: ["Go"],
+      name: "Smart parking microservice",
+      url: "https://github.com/SaurabPoudel/smartparking",
+      technologies: ["Go", "Kafka", "gRPC"],
     },
     {
-      name: "NEPSE news sentiment pipeline",
-      url: "https://github.com/SaurabPoudel/share-sansar-news-sentiment",
-      technologies: ["Python"],
+      name: "Cloud-native AI coding harness",
+      url: "https://github.com/SaurabPoudel/cloud-native-ai-coding-harness",
+      technologies: ["TypeScript", "Docker"],
     },
   ],
+  resume: {
+    heading: "Resume",
+    downloadLabel: "Download resume (PDF)",
+    fileName: "Saurab_Poudel_Resume.pdf",
+  },
   skills: [
     { level: "Expert", words: ["Go", "React"] },
     { level: "Proficient", words: ["Rust", "Python", "TypeScript", "C#", "AWS"] },
